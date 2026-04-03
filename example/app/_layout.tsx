@@ -1,8 +1,6 @@
 import { Stack, useNavigationContainerRef } from 'expo-router';
-// In a real app you'd import from 'expo-guides'
-import { GuideProvider, useNavigationTracker } from '../../src';
+import { GuideProvider, useNavigationTracker, Guide } from '../../src';
 import guides from '../guides.json';
-import { Guide } from '../../src/types';
 
 function NavigationTracker() {
   const navigationRef = useNavigationContainerRef();
