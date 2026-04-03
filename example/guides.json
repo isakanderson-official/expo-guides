@@ -1,0 +1,88 @@
+[
+  {
+    "id": "welcome",
+    "name": "Welcome Guide",
+    "steps": [
+      {
+        "title": "Welcome to the App!",
+        "body": "We're glad you're here. Let us show you around with a quick tour.",
+        "buttons": [
+          { "label": "Let's go", "action": { "type": "next_step" }, "style": "primary" },
+          { "label": "Skip", "action": { "type": "dismiss" }, "style": "link" }
+        ]
+      },
+      {
+        "title": "Your Dashboard",
+        "body": "This is your home screen. You can see all your important info at a glance.",
+        "buttons": [
+          { "label": "Next", "action": { "type": "next_step" }, "style": "primary" },
+          { "label": "Back", "action": { "type": "previous_step" }, "style": "secondary" }
+        ]
+      },
+      {
+        "title": "You're all set!",
+        "body": "That's the basics. Explore the app and reach out if you need help.",
+        "buttons": [
+          { "label": "Get started", "action": { "type": "dismiss" }, "style": "primary" }
+        ]
+      }
+    ],
+    "trigger": { "type": "screen", "name": "index" },
+    "frequency": "once",
+    "priority": 10,
+    "enabled": true
+  },
+  {
+    "id": "settings-tip",
+    "name": "Settings Tip",
+    "steps": [
+      {
+        "title": "Customize your experience",
+        "body": "Check out the settings to personalize notifications, theme, and more.",
+        "buttons": [
+          { "label": "Got it", "action": { "type": "dismiss" }, "style": "primary" }
+        ]
+      }
+    ],
+    "trigger": { "type": "screen", "name": "settings" },
+    "frequency": "once_per_session",
+    "priority": 5,
+    "enabled": true
+  },
+  {
+    "id": "pro-upgrade",
+    "name": "Pro Upgrade Prompt",
+    "steps": [
+      {
+        "title": "Unlock Pro Features",
+        "body": "You've been using the app for a while! Upgrade to Pro for advanced analytics and priority support.",
+        "buttons": [
+          { "label": "Learn more", "action": { "type": "url", "href": "https://example.com/pro" }, "style": "primary" },
+          { "label": "Maybe later", "action": { "type": "dismiss" }, "style": "secondary" }
+        ]
+      }
+    ],
+    "trigger": { "type": "event", "name": "feature_limit_reached" },
+    "audience": { "property": "plan", "operator": "eq", "value": "free" },
+    "frequency": "until_dismissed",
+    "priority": 3,
+    "enabled": true
+  },
+  {
+    "id": "manual-help",
+    "name": "Help Guide",
+    "steps": [
+      {
+        "title": "Need help?",
+        "body": "Tap the support button in settings to reach our team, or browse the FAQ for quick answers.",
+        "buttons": [
+          { "label": "Open FAQ", "action": { "type": "url", "href": "https://example.com/faq" }, "style": "primary" },
+          { "label": "Close", "action": { "type": "dismiss" }, "style": "link" }
+        ]
+      }
+    ],
+    "trigger": { "type": "manual" },
+    "frequency": "every_time",
+    "enabled": true
+  }
+]
